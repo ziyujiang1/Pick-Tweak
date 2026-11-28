@@ -133,8 +133,21 @@ public final class EntityPickBuilder {
 			return playerHead(player);
 		}
 		if (entity instanceof ItemFrame frame) {
-			return new ItemStack(frame instanceof GlowItemFrame ? Items.GLOW_ITEM_FRAME : Items.ITEM_FRAME);
-		}
+    // 获取展示框内部展示的物品
+    ItemStack displayedItem = frame.getItem();
+
+    // 展示框有物品时，复制并返回内部物品
+    if (!displayedItem.isEmpty()) {
+        return displayedItem.copy();
+    }
+
+    // 展示框为空时，返回展示框本身
+    return new ItemStack(
+        frame instanceof GlowItemFrame
+            ? Items.GLOW_ITEM_FRAME
+            : Items.ITEM_FRAME
+    );
+}
 		if (entity instanceof Painting) {
 			ItemStack picked = entity.getPickResult();
 			return picked == null || picked.isEmpty() ? new ItemStack(Items.PAINTING) : picked.copy();
