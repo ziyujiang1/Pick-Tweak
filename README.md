@@ -1,6 +1,6 @@
 # Pick Tweak
 
-当前版本：**1.0.4**（Minecraft 26.3 / Fabric）。
+当前版本：**1.0.5**（Minecraft 26.3 / Fabric）。
 
 masa 风格的拾取增强：远距离拾取方块与实体、Ctrl 把目标数据写进物品（实体数据 / 方块实体 NBT）并复制 NBT、
 Alt 把方块状态写进物品（`block_state` 组件）并复制状态文本、ID 一键复制、智能选工具与武器。
@@ -17,7 +17,7 @@ Alt 把方块状态写进物品（`block_state` 组件）并复制状态文本�
 
 ## 安装
 
-服务端与客户端都放入 `picktweak-1.0.4.jar`；客户端可选装 MaLiLib 与 Mod Menu。
+服务端与客户端都放入 `picktweak-1.0.5.jar`；客户端可选装 MaLiLib 与 Mod Menu。
 
 服务端组件负责权威拾取（校验距离、计算 NBT 与状态属性、发放物品），客户端负责输入、界面与纯客户端功能（ID / NBT / 状态复制、创造物品栏注入）。
 **只装客户端、服务端没装模组时**：中键拾取完全使用原版行为（客户端不再本地构造物品，不会出现「假物品」）；Ctrl / Alt 仍可把目标 NBT / 状态复制到剪贴板（不产生物品）；太阳 / 月亮、`/pbp give`、`/pbp reload` 需要服务端。
@@ -29,9 +29,10 @@ Alt 把方块状态写进物品（`block_state` 组件）并复制状态文本�
 
 | 按键 | 作用 |
 |---|---|
-| 中键 | 拾取方块 / 实体（可远距离）；生物默认给头颅，其余给刷怪蛋或原版拾取物，展示框 / 画作给本体物品 |
+| 中键 | 拾取方块 / 实体（可远距离）；生物默认给头颅，其余给刷怪蛋或原版拾取物，展示框 / 画作给本体物品；**框内有物品的展示框**会改为提取框内物品（干净副本，不带 NBT） |
 | Ctrl + 中键 | 把目标数据写进物品（带 NBT 的物品在名称下方显示紫色 `+NBT` 副标题）：方块 → 方块实体 NBT；实体 → 刷怪蛋 / 盔甲架 / 展示框 + `entity_data`、画作 + `painting_variant`（放下即还原状态）。复制到剪贴板需开启 `blockPickerCopyNbt`（**默认关闭**） |
 | Alt + 中键 | 把方块状态写进物品的 `block_state` 组件（放下可还原朝向 / 点亮等），物品名称下方显示紫色 `+State` 副标题；并把状态文本（如 `facing=north,half=top`）复制到剪贴板（`blockPickerCopyState`，默认开） |
+| 展示框 + Ctrl / Alt | **Ctrl**：提取展示框实体本身 + `entity_data`（含框内物品、旋转、隐形等）；**Alt**：提取框内物品 + NBT（完整副本）；普通中键则是框内物品的干净副本 |
 | Ctrl + Alt + 中键 | 同时附加方块实体 NBT 与方块状态 |
 
 > - Ctrl / Alt 复制完成后的聊天提示**默认关闭**，可在面板「区块拾取」页用 `blockPickerCopyNbtChatFeedback` / `blockPickerCopyStateChatFeedback` 打开；`showCopiedNbt` 的美化 NBT 输出同样受 Ctrl 提示开关控制。
@@ -112,7 +113,7 @@ Pick Tweak 不会和它抢同一个注入点，而是在「Axiom 明确要接管
 ## 构建
 
 ```bash
-./gradlew build     # 产物：build/libs/picktweak-1.0.4.jar
+./gradlew build     # 产物：build/libs/picktweak-1.0.5.jar
 ./gradlew smoke     # 冒烟测试（不启动游戏）
 ```
 
